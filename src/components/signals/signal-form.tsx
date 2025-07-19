@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Loader2 } from "lucide-react";
 
 const forexPairs = [
@@ -32,11 +33,16 @@ const tradingStrategies = [
     { id: 'Grid Trading with Trend Filter', label: 'Grid Trading' },
 ]
 
+const timeframes = ['M15', 'H1', 'H4', 'D1', 'W1'];
+
 const formSchema = z.object({
   forexPairs: z.array(z.string()),
   cryptoCurrencies: z.array(z.string()),
   tradingStrategies: z.array(z.string()).refine((value) => value.some((item) => item), {
     message: "You have to select at least one strategy.",
+  }),
+  timeframe: z.string({
+    required_error: "Please select a timeframe.",
   }),
 }).refine((data) => data.forexPairs.length > 0 || data.cryptoCurrencies.length > 0, {
     message: "You have to select at least one asset.",
@@ -55,6 +61,7 @@ export function SignalForm({ onSubmit, isLoading }: SignalFormProps) {
       forexPairs: ['EUR/USD'],
       cryptoCurrencies: ['BTC/USD'],
       tradingStrategies: ['Multi-Timeframe Momentum', 'Breakout & Retest'],
+      timeframe: 'H1',
     },
   });
 
@@ -64,9 +71,34 @@ export function SignalForm({ onSubmit, isLoading }: SignalFormProps) {
         <Card>
           <CardHeader>
             <CardTitle>Analysis Configuration</CardTitle>
-            <CardDescription>Select assets and strategies to analyze.</CardDescription>
+            <CardDescription>Select assets, strategies, and timeframe to analyze.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
+            <FormField
+              control={form.control}
+              name="timeframe"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Timeframe</FormLabel>
+                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <FormControl>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select a timeframe" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      {timeframes.map((tf) => (
+                        <SelectItem key={tf} value={tf}>
+                          {tf}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            
             <FormField
               control={form.control}
               name="forexPairs"

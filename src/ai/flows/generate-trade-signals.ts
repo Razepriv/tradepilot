@@ -17,6 +17,7 @@ const GenerateTradeSignalsInputSchema = z.object({
   forexPairs: z.array(z.string()).describe('List of Forex pairs to analyze.'),
   cryptoCurrencies: z.array(z.string()).describe('List of cryptocurrencies to analyze.'),
   tradingStrategies: z.array(z.string()).describe('List of trading strategies to apply.'),
+  timeframe: z.string().describe('The timeframe for the analysis (e.g., M15, H1, H4).'),
 });
 export type GenerateTradeSignalsInput = z.infer<typeof GenerateTradeSignalsInputSchema>;
 
@@ -33,6 +34,8 @@ const TradeSignalSchema = z.object({
     .max(1)
     .describe('The confidence level of the signal (0 to 1).'),
   reason: z.string().describe('Reasoning behind the generated signal.'),
+  riskRewardRatio: z.string().describe('The risk/reward ratio for the trade (e.g., "1:2").'),
+  timeframe: z.string().describe('The timeframe on which the signal was generated.'),
 });
 
 const GenerateTradeSignalsOutputSchema = z.array(TradeSignalSchema).describe('Array of generated trade signals.');
@@ -55,10 +58,22 @@ You will analyze the following cryptocurrencies: {{{cryptoCurrencies}}}
 
 You will apply the following trading strategies: {{{tradingStrategies}}}
 
-Based on your analysis, generate a list of trade signals, including the asset, strategy, signal type (BUY or SELL), a suggested entry point, take profit level, stop loss level, a confidence level (0 to 1), and the reasoning behind the signal. Format the output as a JSON array of trade signals.
+The analysis will be performed on the following timeframe: {{{timeframe}}}
+
+Based on your analysis, generate a list of trade signals. Each signal must include the asset, strategy, signal type (BUY or SELL), a suggested entry point, take profit level, stop loss level, a confidence level (0 to 1), the reasoning behind the signal, the risk/reward ratio, and the timeframe used. Format the output as a JSON array of trade signals.
 
 Each trade signal object should conform to the following schema:
-${TradeSignalSchema.description}\n${TradeSignalSchema.shape.asset.description}\n${TradeSignalSchema.shape.strategy.description}\n${TradeSignalSchema.shape.signalType.description}\n${TradeSignalSchema.shape.entryPoint.description}\n${TradeSignalSchema.shape.takeProfit.description}\n${TradeSignalSchema.shape.stopLoss.description}\n${TradeSignalSchema.shape.confidenceLevel.description}\n${TradeSignalSchema.shape.reason.description}`,
+${TradeSignalSchema.description}
+- asset: ${TradeSignalSchema.shape.asset.description}
+- strategy: ${TradeSignalSchema.shape.strategy.description}
+- signalType: ${TradeSignalSchema.shape.signalType.description}
+- entryPoint: ${TradeSignalSchema.shape.entryPoint.description}
+- takeProfit: ${TradeSignalSchema.shape.takeProfit.description}
+- stopLoss: ${TradeSignalSchema.shape.stopLoss.description}
+- confidenceLevel: ${TradeSignalSchema.shape.confidenceLevel.description}
+- reason: ${TradeSignalSchema.shape.reason.description}
+- riskRewardRatio: ${TradeSignalSchema.shape.riskRewardRatio.description}
+- timeframe: ${TradeSignalSchema.shape.timeframe.description}`,
 });
 
 const generateTradeSignalsFlow = ai.defineFlow(
