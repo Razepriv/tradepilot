@@ -33,7 +33,7 @@ const tradingStrategies = [
     { id: 'Grid Trading with Trend Filter', label: 'Grid Trading' },
 ]
 
-const timeframes = ['M15', 'H1', 'H4', 'D1', 'W1'];
+const timeframes = ['M3', 'M5', 'M15', 'H1', 'H4', 'D1', 'W1'];
 
 const formSchema = z.object({
   forexPairs: z.array(z.string()),
