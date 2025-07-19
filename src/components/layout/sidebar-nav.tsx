@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bot, History, LayoutDashboard, LineChart, Settings, SigmaSquare } from "lucide-react";
+import { Bot, History, LayoutDashboard, LineChart, Network, Settings, SigmaSquare } from "lucide-react";
 import {
   SidebarHeader,
   SidebarMenu,
@@ -17,6 +17,7 @@ const menuItems = [
   { href: "/signals", label: "AI Signals", icon: Bot },
   { href: "/backtesting", label: "Backtesting", icon: History },
   { href: "/charts", label: "Live Charts", icon: LineChart },
+  { href: "/architecture", label: "Architecture", icon: Network },
 ];
 
 const settingsItem = { href: "/settings", label: "Settings", icon: Settings };
