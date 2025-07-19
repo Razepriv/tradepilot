@@ -25,15 +25,15 @@ const cryptoCurrencies = [
 ]
 
 const tradingStrategies = [
-    { id: 'Multi-Timeframe Momentum', label: 'Multi-Timeframe Momentum' },
-    { id: 'Supply & Demand Zone Trading', label: 'Supply & Demand' },
-    { id: 'Smart Money Concepts (SMC)', label: 'SMC' },
-    { id: 'DCA + Technical Confluence', label: 'DCA & Confluence' },
-    { id: 'Breakout & Retest', label: 'Breakout & Retest' },
-    { id: 'Grid Trading with Trend Filter', label: 'Grid Trading' },
+    { id: 'Lightning Multi-Timeframe Scalping', label: '⚡ Forex: Multi-Timeframe' },
+    { id: 'Lightning Supply & Demand Scalping', label: '🎯 Forex: Supply & Demand' },
+    { id: 'Smart Money Scalping (SMC Speed)', label: '🏎️ Forex: SMC Speed' },
+    { id: 'Crypto Momentum Scalping', label: '⚡ Crypto: Momentum' },
+    { id: 'Crypto Breakout Speed Scalping', label: '🚀 Crypto: Breakout' },
+    { id: 'Grid Scalping Micro-Strategy', label: '🕷️ Crypto: Grid Scalping' },
 ]
 
-const timeframes = ['M3', 'M5', 'M15', 'H1', 'H4', 'D1', 'W1'];
+const timeframes = ['M1', 'M3', 'M5', 'M15'];
 
 const formSchema = z.object({
   forexPairs: z.array(z.string()),
@@ -60,8 +60,8 @@ export function SignalForm({ onSubmit, isLoading }: SignalFormProps) {
     defaultValues: {
       forexPairs: ['EUR/USD'],
       cryptoCurrencies: ['BTC/USD'],
-      tradingStrategies: ['Multi-Timeframe Momentum', 'Breakout & Retest'],
-      timeframe: 'H1',
+      tradingStrategies: ['Lightning Multi-Timeframe Scalping', 'Crypto Breakout Speed Scalping'],
+      timeframe: 'M5',
     },
   });
 
@@ -79,7 +79,7 @@ export function SignalForm({ onSubmit, isLoading }: SignalFormProps) {
               name="timeframe"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Timeframe</FormLabel>
+                  <FormLabel>Scalping Timeframe</FormLabel>
                   <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl>
                       <SelectTrigger>
@@ -94,6 +94,42 @@ export function SignalForm({ onSubmit, isLoading }: SignalFormProps) {
                       ))}
                     </SelectContent>
                   </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            
+            <FormField
+              control={form.control}
+              name="tradingStrategies"
+              render={() => (
+                <FormItem>
+                  <div className="mb-4">
+                    <FormLabel className="text-base">Scalping Strategies</FormLabel>
+                     <FormDescription>Select the strategies for the AI to use.</FormDescription>
+                  </div>
+                  {tradingStrategies.map((item) => (
+                    <FormField
+                      key={item.id}
+                      control={form.control}
+                      name="tradingStrategies"
+                      render={({ field }) => (
+                        <FormItem key={item.id} className="flex flex-row items-start space-x-3 space-y-0">
+                          <FormControl>
+                            <Checkbox
+                              checked={field.value?.includes(item.id)}
+                              onCheckedChange={(checked) => {
+                                return checked
+                                  ? field.onChange([...(field.value || []), item.id])
+                                  : field.onChange(field.value?.filter((value) => value !== item.id));
+                              }}
+                            />
+                          </FormControl>
+                          <FormLabel className="font-normal">{item.label}</FormLabel>
+                        </FormItem>
+                      )}
+                    />
+                  ))}
                   <FormMessage />
                 </FormItem>
               )}
@@ -164,41 +200,6 @@ export function SignalForm({ onSubmit, isLoading }: SignalFormProps) {
                     />
                   ))}
                    <FormMessage>{(form.formState.errors.forexPairs || form.formState.errors.cryptoCurrencies) && form.formState.errors.root?.message}</FormMessage>
-                </FormItem>
-              )}
-            />
-            
-             <FormField
-              control={form.control}
-              name="tradingStrategies"
-              render={() => (
-                <FormItem>
-                  <div className="mb-4">
-                    <FormLabel className="text-base">Trading Strategies</FormLabel>
-                  </div>
-                  {tradingStrategies.map((item) => (
-                    <FormField
-                      key={item.id}
-                      control={form.control}
-                      name="tradingStrategies"
-                      render={({ field }) => (
-                        <FormItem key={item.id} className="flex flex-row items-start space-x-3 space-y-0">
-                          <FormControl>
-                            <Checkbox
-                              checked={field.value?.includes(item.id)}
-                              onCheckedChange={(checked) => {
-                                return checked
-                                  ? field.onChange([...(field.value || []), item.id])
-                                  : field.onChange(field.value?.filter((value) => value !== item.id));
-                              }}
-                            />
-                          </FormControl>
-                          <FormLabel className="font-normal">{item.label}</FormLabel>
-                        </FormItem>
-                      )}
-                    />
-                  ))}
-                  <FormMessage />
                 </FormItem>
               )}
             />

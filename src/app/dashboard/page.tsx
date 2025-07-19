@@ -6,50 +6,50 @@ import { DollarSign, TrendingUp, Zap } from "lucide-react";
 
 const strategies: Strategy[] = [
   {
-    name: "Multi-Timeframe Momentum",
+    name: "Lightning Multi-Timeframe Scalping",
     type: "Forex",
-    description: "RSI, MACD, Bollinger Bands on H1/M15/H4.",
-    successRate: 87,
+    description: "Catch quick waves on a surfboard! Scalp with RSI/MACD on M1/M5/M15.",
+    successRate: 85,
     pnl: 12543,
     riskRewardRatio: "1:2.5",
   },
   {
-    name: "Supply & Demand Zone",
+    name: "Lightning Supply & Demand Scalping",
     type: "Forex",
-    description: "Price action with volume profile and Fibonacci.",
-    successRate: 82,
+    description: "Quick shopping at flash sales! Scalp bounces from S/R zones.",
+    successRate: 80,
     pnl: 9876,
     riskRewardRatio: "1:2.2",
   },
   {
-    name: "Smart Money Concepts (SMC)",
+    name: "Smart Money Scalping (SMC Speed)",
     type: "Forex",
-    description: "Market structure, order blocks, and liquidity.",
-    successRate: 90,
+    description: "Follow the inside track! Scalp retests of 5-min order blocks.",
+    successRate: 88,
     pnl: 15234,
     riskRewardRatio: "1:3.1",
   },
   {
-    name: "DCA + Technical Confluence",
+    name: "Crypto Momentum Scalping",
     type: "Crypto",
-    description: "Automated DCA with RSI, volume, and EMAs.",
-    successRate: 78,
+    description: "Ride lightning bolts! Scalp high-volume moves with RSI/MACD.",
+    successRate: 75,
     pnl: 21845,
     riskRewardRatio: "1:1.8",
   },
   {
-    name: "Breakout & Retest",
+    name: "Crypto Breakout Speed Scalping",
     type: "Crypto",
-    description: "Key level breakouts with volume confirmation.",
-    successRate: 85,
+    description: "Catch rockets at launch! Scalp high-volume breakouts of key levels.",
+    successRate: 82,
     pnl: 18432,
     riskRewardRatio: "1:2.8",
   },
   {
-    name: "Grid Trading with Trend Filter",
+    name: "Grid Scalping Micro-Strategy",
     type: "Crypto",
-    description: "Adaptive grid with ATR and EMA trend filter.",
-    successRate: 83,
+    description: "Set spider webs! Micro-trades in sideways markets.",
+    successRate: 90,
     pnl: 11200,
     riskRewardRatio: "1:2.0",
   },
@@ -82,7 +82,7 @@ export default function DashboardPage() {
             <TrendingUp className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">84.17%</div>
+            <div className="text-2xl font-bold">85%</div>
             <p className="text-xs text-muted-foreground">+2.5% from last month</p>
           </CardContent>
         </Card>
