@@ -87,7 +87,7 @@ export function SignalForm({ onSubmit, isLoading }: SignalFormProps) {
                               checked={field.value?.includes(item.id)}
                               onCheckedChange={(checked) => {
                                 return checked
-                                  ? field.onChange([...field.value, item.id])
+                                  ? field.onChange([...(field.value || []), item.id])
                                   : field.onChange(field.value?.filter((value) => value !== item.id));
                               }}
                             />
@@ -121,7 +121,7 @@ export function SignalForm({ onSubmit, isLoading }: SignalFormProps) {
                               checked={field.value?.includes(item.id)}
                               onCheckedChange={(checked) => {
                                 return checked
-                                  ? field.onChange([...field.value, item.id])
+                                  ? field.onChange([...(field.value || []), item.id])
                                   : field.onChange(field.value?.filter((value) => value !== item.id));
                               }}
                             />
@@ -131,7 +131,7 @@ export function SignalForm({ onSubmit, isLoading }: SignalFormProps) {
                       )}
                     />
                   ))}
-                   <FormMessage>{(form.formState.errors.forexPairs || form.formState.errors.cryptoCurrencies) &amp;&amp; form.formState.errors.root?.message}</FormMessage>
+                   <FormMessage>{(form.formState.errors.forexPairs || form.formState.errors.cryptoCurrencies) && form.formState.errors.root?.message}</FormMessage>
                 </FormItem>
               )}
             />
@@ -156,7 +156,7 @@ export function SignalForm({ onSubmit, isLoading }: SignalFormProps) {
                               checked={field.value?.includes(item.id)}
                               onCheckedChange={(checked) => {
                                 return checked
-                                  ? field.onChange([...field.value, item.id])
+                                  ? field.onChange([...(field.value || []), item.id])
                                   : field.onChange(field.value?.filter((value) => value !== item.id));
                               }}
                             />
@@ -172,7 +172,7 @@ export function SignalForm({ onSubmit, isLoading }: SignalFormProps) {
             />
 
             <Button type="submit" className="w-full" disabled={isLoading}>
-              {isLoading &amp;&amp; <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               Generate Signals
             </Button>
           </CardContent>
