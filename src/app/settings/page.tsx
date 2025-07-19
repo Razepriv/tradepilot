@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -5,9 +8,48 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
-import { KeyRound, Bell, ShieldCheck } from "lucide-react";
+import { KeyRound, Bell, ShieldCheck, Loader2 } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 
 export default function SettingsPage() {
+  const [loginId, setLoginId] = useState("");
+  const [password, setPassword] = useState("");
+  const [server, setServer] = useState("");
+  const [isConnecting, setIsConnecting] = useState(false);
+  const { toast } = useToast();
+
+  const handleConnect = async () => {
+    if (!loginId || !password || !server) {
+      toast({
+        title: "Connection Failed",
+        description: "Please fill in all MT5 account fields.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setIsConnecting(true);
+
+    // Simulate API call
+    await new Promise(resolve => setTimeout(resolve, 2000));
+
+    // Simulate a random success/failure
+    if (Math.random() > 0.3) { // 70% chance of success
+      toast({
+        title: "Connection Successful",
+        description: "Your MT5 account has been connected.",
+      });
+    } else {
+      toast({
+        title: "Connection Failed",
+        description: "Could not connect to the MT5 server. Please check your credentials.",
+        variant: "destructive",
+      });
+    }
+
+    setIsConnecting(false);
+  };
+  
   return (
     <div className="space-y-8">
       <header className="space-y-2">
@@ -26,19 +68,23 @@ export default function SettingsPage() {
           <CardContent className="space-y-6">
             <div className="space-y-2">
               <Label htmlFor="mt5-login">Login ID</Label>
-              <Input id="mt5-login" placeholder="Your MT5 account number" />
+              <Input id="mt5-login" placeholder="Your MT5 account number" value={loginId} onChange={(e) => setLoginId(e.target.value)} disabled={isConnecting} />
             </div>
             <div className="space-y-2">
               <Label htmlFor="mt5-password">Password</Label>
-              <Input id="mt5-password" type="password" placeholder="Your MT5 account password" />
+              <Input id="mt5-password" type="password" placeholder="Your MT5 account password" value={password} onChange={(e) => setPassword(e.target.value)} disabled={isConnecting} />
             </div>
             <div className="space-y-2">
               <Label htmlFor="mt5-server">Server</Label>
-              <Input id="mt5-server" placeholder="Your broker's server name" />
+              <Input id="mt5-server" placeholder="Your broker's server name" value={server} onChange={(e) => setServer(e.target.value)} disabled={isConnecting} />
             </div>
-            <Button>
-              <KeyRound className="mr-2 h-4 w-4" />
-              Connect Account
+            <Button onClick={handleConnect} disabled={isConnecting}>
+              {isConnecting ? (
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              ) : (
+                <KeyRound className="mr-2 h-4 w-4" />
+              )}
+              {isConnecting ? 'Connecting...' : 'Connect Account'}
             </Button>
           </CardContent>
         </Card>
