@@ -1,6 +1,7 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { EquityChart } from "@/components/dashboard/equity-chart";
 import { StrategyCard } from "@/components/dashboard/strategy-card";
+import { CorrelationMatrix } from "@/components/dashboard/correlation-matrix";
 import type { Strategy } from "@/lib/types";
 import { DollarSign, TrendingUp, Zap } from "lucide-react";
 
@@ -8,7 +9,7 @@ const strategies: Strategy[] = [
   {
     name: "Lightning Multi-Timeframe Scalping",
     type: "Forex",
-    description: "Catch quick waves on a surfboard! Scalp with RSI/MACD on M1/M5/M15.",
+    description: "Catch quick waves on a surfboard!",
     successRate: 85,
     pnl: 12543,
     riskRewardRatio: "1:2.5",
@@ -16,7 +17,7 @@ const strategies: Strategy[] = [
   {
     name: "Lightning Supply & Demand Scalping",
     type: "Forex",
-    description: "Quick shopping at flash sales! Scalp bounces from S/R zones.",
+    description: "Quick shopping at flash sales!",
     successRate: 80,
     pnl: 9876,
     riskRewardRatio: "1:2.2",
@@ -24,7 +25,7 @@ const strategies: Strategy[] = [
   {
     name: "Smart Money Scalping (SMC Speed)",
     type: "Forex",
-    description: "Follow the inside track! Scalp retests of 5-min order blocks.",
+    description: "Follow the inside track!",
     successRate: 88,
     pnl: 15234,
     riskRewardRatio: "1:3.1",
@@ -32,7 +33,7 @@ const strategies: Strategy[] = [
   {
     name: "Crypto Momentum Scalping",
     type: "Crypto",
-    description: "Ride lightning bolts! Scalp high-volume moves with RSI/MACD.",
+    description: "Ride lightning bolts!",
     successRate: 75,
     pnl: 21845,
     riskRewardRatio: "1:1.8",
@@ -40,7 +41,7 @@ const strategies: Strategy[] = [
   {
     name: "Crypto Breakout Speed Scalping",
     type: "Crypto",
-    description: "Catch rockets at launch! Scalp high-volume breakouts of key levels.",
+    description: "Catch rockets at launch!",
     successRate: 82,
     pnl: 18432,
     riskRewardRatio: "1:2.8",
@@ -48,7 +49,7 @@ const strategies: Strategy[] = [
   {
     name: "Grid Scalping Micro-Strategy",
     type: "Crypto",
-    description: "Set spider webs! Micro-trades in sideways markets.",
+    description: "Set spider webs!",
     successRate: 90,
     pnl: 11200,
     riskRewardRatio: "1:2.0",
@@ -98,14 +99,25 @@ export default function DashboardPage() {
         </Card>
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Equity Curve</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <EquityChart />
-        </CardContent>
-      </Card>
+      <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-5">
+        <Card className="lg:col-span-3">
+          <CardHeader>
+            <CardTitle>Equity Curve</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <EquityChart />
+          </CardContent>
+        </Card>
+        <Card className="lg:col-span-2">
+           <CardHeader>
+            <CardTitle>Correlation Matrix</CardTitle>
+            <CardDescription>Live risk exposure across correlated pairs.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <CorrelationMatrix />
+          </CardContent>
+        </Card>
+      </div>
       
       <div className="space-y-4">
         <h2 className="text-2xl font-bold tracking-tight">Strategies</h2>

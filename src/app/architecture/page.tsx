@@ -1,5 +1,4 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { EquityChart } from "@/components/dashboard/equity-chart";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { StrategyCard } from "@/components/dashboard/strategy-card";
 import type { Strategy } from "@/lib/types";
 import { DollarSign, TrendingUp, Zap } from "lucide-react";
@@ -59,63 +58,66 @@ export default function ArchitecturePage() {
   return (
     <div className="space-y-8">
       <header className="space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight">Strategy Dashboard</h1>
+        <h1 className="text-3xl font-bold tracking-tight">System Architecture for Live Trading</h1>
         <p className="text-muted-foreground">
-          Monitor your trading strategies and overall performance.
+          High-level overview of the components required for a real-time trading system.
         </p>
       </header>
-
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total P&amp;L</CardTitle>
-            <DollarSign className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">$89,130</div>
-            <p className="text-xs text-muted-foreground">+20.1% from last month</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Avg. Success Rate</CardTitle>
-            <TrendingUp className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">85%</div>
-            <p className="text-xs text-muted-foreground">+2.5% from last month</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Active Strategies</CardTitle>
-            <Zap className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">+6</div>
-            <p className="text-xs text-muted-foreground">All systems operational</p>
-          </CardContent>
-        </Card>
-      </div>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>Equity Curve</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <EquityChart />
-        </CardContent>
-      </Card>
       
-      <div className="space-y-4">
-        <h2 className="text-2xl font-bold tracking-tight">Strategies</h2>
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {strategies.map((strategy) => (
-                <StrategyCard key={strategy.name} strategy={strategy} />
-            ))}
-        </div>
-      </div>
+      <div className="grid gap-6 lg:grid-cols-3">
+        <Card className="lg:col-span-3">
+          <CardHeader>
+            <CardTitle>System Components</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid gap-6 md:grid-cols-3">
+              <div className="space-y-2">
+                <h3 className="font-semibold">1. Next.js Web Application (Frontend)</h3>
+                <p className="text-sm text-muted-foreground">
+                  The user interface you are currently using. It's built with Next.js and React, and it's responsible for displaying data, handling user input, and sending requests to the Middleware Server.
+                </p>
+              </div>
+              <div className="space-y-2">
+                <h3 className="font-semibold">2. Middleware Server API (Backend)</h3>
+                <p className="text-sm text-muted-foreground">
+                  This is the critical "bridge" between the web app and your MT5 terminal. It would be a dedicated server (e.g., built with Node.js, Python, or Go) that exposes a secure API for the frontend to call. It translates web requests into commands for the MT5 EA.
+                </p>
+              </div>
+              <div className="space-y-2">
+                <h3 className="font-semibold">3. MetaTrader 5 Expert Advisor (EA)</h3>
+                <p className="text-sm text-muted-foreground">
+                  This is a custom bot written in MQL5 that runs directly within your MT5 terminal on a VPS or your local machine. It listens for commands from the Middleware Server to execute trades, fetch account data, and manage positions.
+                </p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
 
+        <Card className="lg:col-span-3">
+            <CardHeader>
+                <CardTitle>Core Trading & Risk Systems</CardTitle>
+                <CardDescription>These systems form the brain of the trading operation, running on the middleware server.</CardDescription>
+            </CardHeader>
+            <CardContent className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+                <div className="space-y-2 p-4 rounded-lg bg-card-foreground/5">
+                    <h3 className="font-semibold">Correlation Protection</h3>
+                    <p className="text-sm text-muted-foreground">Monitors open trades to prevent over-exposure to highly correlated assets (e.g., multiple EUR pairs).</p>
+                </div>
+                <div className="space-y-2 p-4 rounded-lg bg-card-foreground/5">
+                    <h3 className="font-semibold">Psychology & Emotion Detection</h3>
+                    <p className="text-sm text-muted-foreground">Analyzes trading patterns to detect emotional decisions like "revenge trading" and can enforce cooling-off periods.</p>
+                </div>
+                <div className="space-y-2 p-4 rounded-lg bg-card-foreground/5">
+                    <h3 className="font-semibold">Economic News Filter</h3>
+                    <p className="text-sm text-muted-foreground">Automatically pauses trading activity around high-impact news events to avoid extreme volatility.</p>
+                </div>
+                <div className="space-y-2 p-4 rounded-lg bg-card-foreground/5">
+                    <h3 className="font-semibold">Smart Profit Taking</h3>
+                    <p className="text-sm text-muted-foreground">Implements dynamic exit strategies, like scaling out of positions at different profit targets to secure gains.</p>
+                </div>
+            </CardContent>
+        </Card>
+      </div>
     </div>
   );
 }
