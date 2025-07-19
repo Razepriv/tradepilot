@@ -1,57 +1,33 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { StrategyCard } from "@/components/dashboard/strategy-card";
-import type { Strategy } from "@/lib/types";
-import { DollarSign, TrendingUp, Zap } from "lucide-react";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Badge } from "@/components/ui/badge";
 
-const strategies: Strategy[] = [
-  {
-    name: "Lightning Multi-Timeframe Scalping",
-    type: "Forex",
-    description: "Catch quick waves on a surfboard! Scalp with RSI/MACD on M1/M5/M15.",
-    successRate: 85,
-    pnl: 12543,
-    riskRewardRatio: "1:2.5",
-  },
-  {
-    name: "Lightning Supply & Demand Scalping",
-    type: "Forex",
-    description: "Quick shopping at flash sales! Scalp bounces from S/R zones.",
-    successRate: 80,
-    pnl: 9876,
-    riskRewardRatio: "1:2.2",
-  },
-  {
-    name: "Smart Money Scalping (SMC Speed)",
-    type: "Forex",
-    description: "Follow the inside track! Scalp retests of 5-min order blocks.",
-    successRate: 88,
-    pnl: 15234,
-    riskRewardRatio: "1:3.1",
-  },
-  {
-    name: "Crypto Momentum Scalping",
-    type: "Crypto",
-    description: "Ride lightning bolts! Scalp high-volume moves with RSI/MACD.",
-    successRate: 75,
-    pnl: 21845,
-    riskRewardRatio: "1:1.8",
-  },
-  {
-    name: "Crypto Breakout Speed Scalping",
-    type: "Crypto",
-    description: "Catch rockets at launch! Scalp high-volume breakouts of key levels.",
-    successRate: 82,
-    pnl: 18432,
-    riskRewardRatio: "1:2.8",
-  },
-  {
-    name: "Grid Scalping Micro-Strategy",
-    type: "Crypto",
-    description: "Set spider webs! Micro-trades in sideways markets.",
-    successRate: 90,
-    pnl: 11200,
-    riskRewardRatio: "1:2.0",
-  },
+const coreSystems = [
+    {
+        module: "Correlation Protection",
+        language: "JS/Python",
+        tech: "NumPy, D3.js, scikit-learn"
+    },
+    {
+        module: "Emotion & Psychology Engine",
+        language: "JS",
+        tech: "TensorFlow.js, Mouse/Keyboard SDKs"
+    },
+    {
+        module: "News Impact Intelligence",
+        language: "Python",
+        tech: "XGBoost/LightGBM, NLP w/ spaCy/BERT"
+    },
+    {
+        module: "Smart Profit Taking Engine",
+        language: "Python",
+        tech: "Pandas, Monte Carlo, ATR/TA-Lib"
+    },
+    {
+        module: "Market Regime Detection AI",
+        language: "Python",
+        tech: "HMMs, K-Means, LSTM/Transformer models"
+    }
 ];
 
 export default function ArchitecturePage() {
@@ -60,7 +36,7 @@ export default function ArchitecturePage() {
       <header className="space-y-2">
         <h1 className="text-3xl font-bold tracking-tight">System Architecture for Live Trading</h1>
         <p className="text-muted-foreground">
-          High-level overview of the components required for a real-time trading system.
+          High-level overview of the components and technologies required for a real-time trading system.
         </p>
       </header>
       
@@ -115,6 +91,33 @@ export default function ArchitecturePage() {
                     <h3 className="font-semibold">Smart Profit Taking</h3>
                     <p className="text-sm text-muted-foreground">Implements dynamic exit strategies, like scaling out of positions at different profit targets to secure gains.</p>
                 </div>
+            </CardContent>
+        </Card>
+
+        <Card className="lg:col-span-3">
+            <CardHeader>
+                <CardTitle>Core Systems Tech Stack</CardTitle>
+                <CardDescription>The technologies powering the backend trading and analysis engines.</CardDescription>
+            </CardHeader>
+            <CardContent>
+                <Table>
+                    <TableHeader>
+                        <TableRow>
+                            <TableHead>Module</TableHead>
+                            <TableHead>Language</TableHead>
+                            <TableHead>Libraries & Tech</TableHead>
+                        </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                        {coreSystems.map((system) => (
+                            <TableRow key={system.module}>
+                                <TableCell className="font-semibold">{system.module}</TableCell>
+                                <TableCell><Badge variant="outline">{system.language}</Badge></TableCell>
+                                <TableCell className="text-muted-foreground">{system.tech}</TableCell>
+                            </TableRow>
+                        ))}
+                    </TableBody>
+                </Table>
             </CardContent>
         </Card>
       </div>
