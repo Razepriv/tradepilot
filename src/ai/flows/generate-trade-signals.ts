@@ -24,6 +24,9 @@ const TradeSignalSchema = z.object({
   asset: z.string().describe('The trading asset (e.g., EUR/USD, BTC/USD).'),
   strategy: z.string().describe('The trading strategy used to generate the signal.'),
   signalType: z.enum(['BUY', 'SELL']).describe('The type of trading signal (BUY or SELL).'),
+  entryPoint: z.number().describe('The suggested entry price for the trade.'),
+  takeProfit: z.number().describe('The suggested take profit price for the trade.'),
+  stopLoss: z.number().describe('The suggested stop loss price for the trade.'),
   confidenceLevel: z
     .number()
     .min(0)
@@ -52,10 +55,10 @@ You will analyze the following cryptocurrencies: {{{cryptoCurrencies}}}
 
 You will apply the following trading strategies: {{{tradingStrategies}}}
 
-Based on your analysis, generate a list of trade signals, including the asset, strategy, signal type (BUY or SELL), confidence level (0 to 1), and the reasoning behind the signal. Format the output as a JSON array of trade signals.
+Based on your analysis, generate a list of trade signals, including the asset, strategy, signal type (BUY or SELL), a suggested entry point, take profit level, stop loss level, a confidence level (0 to 1), and the reasoning behind the signal. Format the output as a JSON array of trade signals.
 
 Each trade signal object should conform to the following schema:
-${TradeSignalSchema.description}\n${TradeSignalSchema.shape.asset.description}\n${TradeSignalSchema.shape.strategy.description}\n${TradeSignalSchema.shape.signalType.description}\n${TradeSignalSchema.shape.confidenceLevel.description}\n${TradeSignalSchema.shape.reason.description}`,
+${TradeSignalSchema.description}\n${TradeSignalSchema.shape.asset.description}\n${TradeSignalSchema.shape.strategy.description}\n${TradeSignalSchema.shape.signalType.description}\n${TradeSignalSchema.shape.entryPoint.description}\n${TradeSignalSchema.shape.takeProfit.description}\n${TradeSignalSchema.shape.stopLoss.description}\n${TradeSignalSchema.shape.confidenceLevel.description}\n${TradeSignalSchema.shape.reason.description}`,
 });
 
 const generateTradeSignalsFlow = ai.defineFlow(

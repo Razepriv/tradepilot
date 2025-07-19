@@ -17,6 +17,9 @@ export function SignalsTable({ signals }: SignalsTableProps) {
           <TableRow>
             <TableHead>Asset</TableHead>
             <TableHead>Signal</TableHead>
+            <TableHead>Entry Price</TableHead>
+            <TableHead>Take Profit</TableHead>
+            <TableHead>Stop Loss</TableHead>
             <TableHead>Confidence</TableHead>
             <TableHead>Strategy</TableHead>
             <TableHead className="text-right">Action</TableHead>
@@ -31,6 +34,9 @@ export function SignalsTable({ signals }: SignalsTableProps) {
                   {signal.signalType}
                 </Badge>
               </TableCell>
+              <TableCell>{signal.entryPoint.toFixed(5)}</TableCell>
+              <TableCell className="text-green-500">{signal.takeProfit.toFixed(5)}</TableCell>
+              <TableCell className="text-red-500">{signal.stopLoss.toFixed(5)}</TableCell>
               <TableCell>
                 <Tooltip delayDuration={0}>
                   <TooltipTrigger asChild>
