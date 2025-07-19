@@ -1,0 +1,183 @@
+"use client";
+
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import * as z from "zod";
+import { Button } from "@/components/ui/button";
+import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Loader2 } from "lucide-react";
+
+const forexPairs = [
+    { id: 'EUR/USD', label: 'EUR/USD' },
+    { id: 'GBP/USD', label: 'GBP/USD' },
+    { id: 'USD/JPY', label: 'USD/JPY' },
+    { id: 'AUD/USD', label: 'AUD/USD' },
+]
+
+const cryptoCurrencies = [
+    { id: 'BTC/USD', label: 'BTC/USD' },
+    { id: 'ETH/USD', label: 'ETH/USD' },
+    { id: 'SOL/USD', label: 'SOL/USD' },
+    { id: 'DOGE/USD', label: 'DOGE/USD' },
+]
+
+const tradingStrategies = [
+    { id: 'Multi-Timeframe Momentum', label: 'Multi-Timeframe Momentum' },
+    { id: 'Supply & Demand Zone Trading', label: 'Supply & Demand' },
+    { id: 'Smart Money Concepts (SMC)', label: 'SMC' },
+    { id: 'DCA + Technical Confluence', label: 'DCA & Confluence' },
+    { id: 'Breakout & Retest', label: 'Breakout & Retest' },
+    { id: 'Grid Trading with Trend Filter', label: 'Grid Trading' },
+]
+
+const formSchema = z.object({
+  forexPairs: z.array(z.string()),
+  cryptoCurrencies: z.array(z.string()),
+  tradingStrategies: z.array(z.string()).refine((value) => value.some((item) => item), {
+    message: "You have to select at least one strategy.",
+  }),
+}).refine((data) => data.forexPairs.length > 0 || data.cryptoCurrencies.length > 0, {
+    message: "You have to select at least one asset.",
+    path: ["forexPairs"],
+});
+
+type SignalFormProps = {
+  onSubmit: (data: z.infer<typeof formSchema>) => void;
+  isLoading: boolean;
+};
+
+export function SignalForm({ onSubmit, isLoading }: SignalFormProps) {
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      forexPairs: ['EUR/USD'],
+      cryptoCurrencies: ['BTC/USD'],
+      tradingStrategies: ['Multi-Timeframe Momentum', 'Breakout & Retest'],
+    },
+  });
+
+  return (
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(onSubmit)}>
+        <Card>
+          <CardHeader>
+            <CardTitle>Analysis Configuration</CardTitle>
+            <CardDescription>Select assets and strategies to analyze.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            <FormField
+              control={form.control}
+              name="forexPairs"
+              render={() => (
+                <FormItem>
+                  <div className="mb-4">
+                    <FormLabel className="text-base">Forex Pairs</FormLabel>
+                  </div>
+                  {forexPairs.map((item) => (
+                    <FormField
+                      key={item.id}
+                      control={form.control}
+                      name="forexPairs"
+                      render={({ field }) => (
+                        <FormItem key={item.id} className="flex flex-row items-start space-x-3 space-y-0">
+                          <FormControl>
+                            <Checkbox
+                              checked={field.value?.includes(item.id)}
+                              onCheckedChange={(checked) => {
+                                return checked
+                                  ? field.onChange([...field.value, item.id])
+                                  : field.onChange(field.value?.filter((value) => value !== item.id));
+                              }}
+                            />
+                          </FormControl>
+                          <FormLabel className="font-normal">{item.label}</FormLabel>
+                        </FormItem>
+                      )}
+                    />
+                  ))}
+                </FormItem>
+              )}
+            />
+            
+            <FormField
+              control={form.control}
+              name="cryptoCurrencies"
+              render={() => (
+                <FormItem>
+                  <div className="mb-4">
+                    <FormLabel className="text-base">Cryptocurrencies</FormLabel>
+                  </div>
+                  {cryptoCurrencies.map((item) => (
+                    <FormField
+                      key={item.id}
+                      control={form.control}
+                      name="cryptoCurrencies"
+                      render={({ field }) => (
+                        <FormItem key={item.id} className="flex flex-row items-start space-x-3 space-y-0">
+                          <FormControl>
+                            <Checkbox
+                              checked={field.value?.includes(item.id)}
+                              onCheckedChange={(checked) => {
+                                return checked
+                                  ? field.onChange([...field.value, item.id])
+                                  : field.onChange(field.value?.filter((value) => value !== item.id));
+                              }}
+                            />
+                          </FormControl>
+                          <FormLabel className="font-normal">{item.label}</FormLabel>
+                        </FormItem>
+                      )}
+                    />
+                  ))}
+                   <FormMessage>{(form.formState.errors.forexPairs || form.formState.errors.cryptoCurrencies) &amp;&amp; form.formState.errors.root?.message}</FormMessage>
+                </FormItem>
+              )}
+            />
+            
+             <FormField
+              control={form.control}
+              name="tradingStrategies"
+              render={() => (
+                <FormItem>
+                  <div className="mb-4">
+                    <FormLabel className="text-base">Trading Strategies</FormLabel>
+                  </div>
+                  {tradingStrategies.map((item) => (
+                    <FormField
+                      key={item.id}
+                      control={form.control}
+                      name="tradingStrategies"
+                      render={({ field }) => (
+                        <FormItem key={item.id} className="flex flex-row items-start space-x-3 space-y-0">
+                          <FormControl>
+                            <Checkbox
+                              checked={field.value?.includes(item.id)}
+                              onCheckedChange={(checked) => {
+                                return checked
+                                  ? field.onChange([...field.value, item.id])
+                                  : field.onChange(field.value?.filter((value) => value !== item.id));
+                              }}
+                            />
+                          </FormControl>
+                          <FormLabel className="font-normal">{item.label}</FormLabel>
+                        </FormItem>
+                      )}
+                    />
+                  ))}
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <Button type="submit" className="w-full" disabled={isLoading}>
+              {isLoading &amp;&amp; <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              Generate Signals
+            </Button>
+          </CardContent>
+        </Card>
+      </form>
+    </Form>
+  );
+}
