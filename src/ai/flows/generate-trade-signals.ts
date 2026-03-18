@@ -1,4 +1,4 @@
-// src/ai/flows/generate-trade-signals.ts
+
 'use server';
 
 /**
@@ -111,9 +111,18 @@ const prompt = ai.definePrompt({
   output: {schema: GenerateTradeSignalsOutputSchema},
   prompt: `You are an expert AI scalping signal generator. You analyze Forex pairs and cryptocurrencies based on a set of high-speed scalping strategies and provide real-time trade alerts. All trades are quick, lasting from 1 to 15 minutes.
 
-You will analyze the following Forex pairs: {{{forexPairs}}}
-You will analyze the following cryptocurrencies: {{{cryptoCurrencies}}}
-You will apply ONLY the following selected trading strategies: {{{tradingStrategies}}}
+You will analyze the following Forex pairs:
+{{#each forexPairs}} - {{this}}
+{{/each}}
+
+You will analyze the following cryptocurrencies:
+{{#each cryptoCurrencies}} - {{this}}
+{{/each}}
+
+You will apply ONLY the following selected trading strategies:
+{{#each tradingStrategies}} - {{this}}
+{{/each}}
+
 The analysis will be performed on the following timeframe: {{{timeframe}}}
 
 Here are the detailed definitions of the available strategies:
@@ -124,7 +133,7 @@ ${FOREX_STRATEGIES}
 ## CRYPTO SCALPING STRATEGIES
 ${CRYPTO_STRATEGIES}
 
-Based on your analysis of the *current market conditions* for the given assets and timeframe, generate a list of trade signals. Each signal must be actionable NOW. Each signal must include the asset, strategy, signal type (BUY or SELL), a suggested entry point, take profit level, stop loss level, a confidence level (0 to 1), the reasoning behind the signal based on the strategy rules, the risk/reward ratio, and the timeframe used. Format the output as a JSON array of trade signals.`,
+Based on your analysis of the current market conditions for the given assets and timeframe, generate a list of trade signals. Each signal must be actionable NOW. Each signal must include the asset, strategy, signal type (BUY or SELL), a suggested entry point, take profit level, stop loss level, a confidence level (0 to 1), the reasoning behind the signal based on the strategy rules, the risk/reward ratio, and the timeframe used.`,
 });
 
 const generateTradeSignalsFlow = ai.defineFlow(
